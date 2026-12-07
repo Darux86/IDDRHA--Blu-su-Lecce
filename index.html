@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#071326">
+<title>IDDRHA – BLU SU LECCE</title>
+<link rel="stylesheet" href="css/stile.css?v=arcade2">
+</head>
+<body>
+<div id="contenitore">
+<aside class="mobile-pad left" aria-label="Movimento"><button data-key="KeyP">Ⅱ PAUSA</button><button id="control-mode" type="button">FRECCE / PAD</button><div id="joystick" aria-label="Joystick"><span></span></div><div class="dpad"><button data-key="ArrowUp" aria-label="Su">▲</button><button data-key="ArrowLeft" aria-label="Sinistra">◀</button><button data-key="ArrowDown" aria-label="Giù">▼</button><button data-key="ArrowRight" aria-label="Destra">▶</button></div><small>MOVIMENTO</small><div class="zoom-controls" aria-label="Zoom mappa"><button id="zoom-out" aria-label="Riduci zoom">−</button><output id="zoom-value" aria-live="polite">100%</output><button id="zoom-in" aria-label="Aumenta zoom">+</button></div></aside>
+<canvas id="schermo" width="1448" height="1086" aria-label="Schermo di gioco"></canvas>
+<aside class="mobile-pad right" aria-label="Azioni"><button id="audio-mobile">♪ AUDIO</button><button class="blu" data-key="Space">DIPINGI<br>BLU</button><button class="bianco" data-key="AltLeft">DIPINGI<br>BIANCO</button><button class="dj" data-key="ShiftLeft">DJ SET</button><button data-key="KeyM" id="menu-mobile">MENU</button></aside>
+<video id="clip-finale" playsinline preload="metadata" hidden src="assets/clip-finale.mp4"></video><button id="clip-play" hidden>▶ RIPRODUCI CLIP</button><button id="fullscreen" type="button" aria-label="Schermo intero">⛶</button></div><div id="ruota">↻<strong>Ruota lo smartphone</strong><span>Gioca in orizzontale</span></div>
+<noscript>Per giocare serve JavaScript attivo.</noscript>
+
+<!-- Ordine di caricamento: configurazione, motore, poi avvio. I moduli delle fasi successive si aggiungono qui. -->
+<script src="js/config.js"></script>
+<script src="js/motore/ciclo.js"></script>
+<script src="js/motore/input.js"></script>
+<script src="js/audio/audio.js"></script>
+<script src="js/salvataggi/salvataggi.js"></script>
+<script src="js/grafica/disegno.js"></script>
+<script src="js/livelli/livelli.js"></script>
+<script src="js/personaggi/personaggi.js"></script>
+<script src="js/stato/consenso.js"></script>
+<script src="js/parcheggi/parcheggi.js"></script>
+<script src="js/stato/funghi.js"></script>
+<script src="js/movimento/giocatore.js"></script>
+<script src="js/interfaccia/schermate.js"></script>
+<script src="js/main.js"></script>
+<section id="avvertenza" role="dialog" aria-modal="true" aria-labelledby="avvertenza-titolo"><div><h1 id="avvertenza-titolo">AVVERTENZA</h1><p>IDDRHA – BLU SU LECCE è un videogioco di fantasia a carattere satirico e parodistico, liberamente ispirato a fatti e vicende della cronaca locale.</p><p>Personaggi, dialoghi, situazioni ed eventi sono rappresentati attraverso caricature, esagerazioni e rielaborazioni umoristiche.</p><p>L’opera ha finalità esclusivamente ludiche, artistiche e satiriche e non intende ledere la dignità, l’onore o la reputazione di alcuno, né promuovere odio, discriminazione, violenza o comportamenti illeciti.</p><p>Il gioco non costituisce una ricostruzione documentale degli eventi e non è affiliato ad amministrazioni pubbliche, enti o partiti politici.</p><button id="avvertenza-ok" autofocus>PREMI INVIO O TOCCA PER CONTINUARE</button></div></section>
+<div hidden id="intro-arcade" role="dialog" aria-label="Introduzione IDDRHA"><video id="intro-video" playsinline preload="auto" src="assets/intro-arcade.mp4"></video><button id="intro-start">▶ AVVIA CON AUDIO</button></div>
+<script src="js/intro.js"></script>
+</body>
+</html>
